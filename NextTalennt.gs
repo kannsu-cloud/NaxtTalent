@@ -1,279 +1,210 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <base target="_top">
-  <meta charset="utf-8">
-  <title>NextTalent</title>
-  <style>
-    /* ธีมหลัก */
-    :root {
-      --primary: #ea580c;
-      --primary-light: #f59e0b;
-      --bg: #fff7ed;
-      --text-muted: #78716c;
-      --border: #fed7aa;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: var(--bg); color: #292524;
-    }
-    .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+<style>
+  :root {
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --accent: #f59e0b;
+    --accent-dark: #ea580c;
+    --text-main: #e2e8f0;
+    --text-muted: #94a3b8;
+    --border: #334155;
+    --glow: 0 0 8px rgba(245, 158, 11, 0.5);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg-primary);
+    background-image: 
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 30px 30px;
+    color: var(--text-main);
+    min-height: 100vh;
+  }
+  .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
 
-    /* Navigation */
-    nav {
-      background: #fff;
-      border-bottom: 1px solid var(--border);
-      padding: 10px 20px;
-      display: flex;
-      gap: 15px;
-    }
-    nav button {
-      background: none;
-      border: none;
-      padding: 8px 16px;
-      font-size: 1rem;
-      font-weight: 600;
-      color: #57534e;
-      cursor: pointer;
-      border-radius: 8px;
-      transition: 0.2s;
-    }
-    nav button.active { color: var(--primary); background: #ffedd5; }
+  /* Navigation */
+  nav {
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 20px;
+    display: flex;
+    gap: 15px;
+  }
+  nav button {
+    background: transparent;
+    border: 1px solid transparent;
+    padding: 8px 20px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    text-shadow: 0 0 8px rgba(255,255,255,0.1);
+  }
+  nav button:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    box-shadow: var(--glow);
+  }
+  nav button.active {
+    color: var(--accent);
+    background: rgba(245, 158, 11, 0.15);
+    border-color: var(--accent);
+    box-shadow: var(--glow);
+  }
 
-    .view { display: none; }
-    .view.active { display: block; }
+  .view { display: none; animation: fadeIn 0.3s ease forwards; }
+  .view.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* Badge Shelf */
-    .badge-shelf { display: flex; gap: 16px; margin: 16px 0; }
-    .badge-slot { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 72px; }
-    .badge-slot svg { width: 48px; height: 48px; }
-    .badge-slot .badge-label { font-size: 0.7rem; text-align: center; color: var(--text-muted); }
-    .badge-icon.locked path { fill: #e7e5e4; }
-    .badge-icon.unlocked path { fill: var(--badge-color); }
-    .pending-xp { color: var(--primary); font-weight: 600; font-size: 0.85rem; }
-    .special-list { display: flex; flex-direction: column; gap: 12px; margin: 12px 0; }
-    .special-block {
-      background: #fff7ed;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 12px;
-    }
-    .special-header { font-size: 0.875rem; margin-bottom: 6px; }
-    .special-block .badge-shelf { gap: 10px; margin: 6px 0 0; }
-    .special-block .badge-slot { width: 56px; }
-    .special-block .badge-slot svg { width: 32px; height: 32px; }
+  /* Badge shelf */
+  .badge-shelf { display: flex; gap: 16px; margin: 16px 0; }
+  .badge-slot { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 72px; }
+  .badge-slot svg { width: 48px; height: 48px; filter: drop-shadow(0 0 6px currentColor); }
+  .badge-slot .badge-label { font-size: 0.7rem; text-align: center; color: var(--text-muted); }
+  .badge-icon.locked path { fill: #374151; }
+  .badge-icon.unlocked path { fill: var(--badge-color); }
+  .pending-xp { color: var(--accent); font-weight: 600; font-size: 0.85rem; text-shadow: 0 0 8px var(--accent-dark); }
+  .special-list { display: flex; flex-direction: column; gap: 12px; margin: 12px 0; }
+  .special-block {
+    background: rgba(30, 41, 59, 0.8);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    backdrop-filter: blur(8px);
+    transition: all 0.2s;
+  }
+  .special-block:hover {
+    border-color: var(--accent);
+    box-shadow: var(--glow);
+  }
+  .special-header { font-size: 0.875rem; margin-bottom: 6px; color: var(--accent); }
+  .special-block .badge-shelf { gap: 10px; margin: 6px 0 0; }
+  .special-block .badge-slot { width: 56px; }
+  .special-block .badge-slot svg { width: 32px; height: 32px; }
 
-    .xp-popup {
-      position: fixed; top: 50%; left: 50%;
-      transform: translate(-50%, -50%) scale(0.5);
-      background: linear-gradient(135deg, #f59e0b, #ea580c);
-      color: #fff; font-weight: 800; font-size: 2rem;
-      padding: 20px 36px; border-radius: 16px;
-      box-shadow: 0 10px 30px rgba(234,88,12,0.4);
-      opacity: 0; pointer-events: none; z-index: 1000;
-    }
-    .xp-popup.show { animation: xpPopIn 1.6s ease forwards; }
-    @keyframes xpPopIn {
-      0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.3) rotate(-8deg); }
-      15%  { opacity: 1; transform: translate(-50%, -50%) scale(1.15) rotate(3deg); }
-      30%  { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
-      75%  { opacity: 1; transform: translate(-50%, -55%) scale(1); }
-      100% { opacity: 0; transform: translate(-50%, -70%) scale(0.9); }
-    }
-  </style>
-</head>
-<body>
+  /* XP Popup */
+  .xp-popup {
+    position: fixed; top: 50%; left: 50%;
+    transform: translate(-50%, -50%) scale(0.5);
+    background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+    color: #0f172a;
+    font-weight: 900; font-size: 2rem;
+    padding: 24px 48px; border-radius: 20px;
+    box-shadow: 0 0 40px rgba(245, 158, 11, 0.7), 0 20px 40px rgba(0,0,0,0.6);
+    opacity: 0; pointer-events: none; z-index: 1000;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  }
+  .xp-popup.show { animation: xpPopIn 1.6s ease forwards; }
+  @keyframes xpPopIn {
+    0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.3) rotate(-8deg); }
+    15%  { opacity: 1; transform: translate(-50%, -50%) scale(1.15) rotate(3deg); }
+    30%  { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+    75%  { opacity: 1; transform: translate(-50%, -55%) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -70%) scale(0.9); }
+  }
 
-  <!-- Navigation Bar (shared) -->
-  <nav>
-    <button id="navHome" class="active" onclick="switchView('home')">🏠 หน้าหลัก</button>
-    <button id="navAdmin" onclick="switchView('admin')">⚙️ Admin (Part 2)</button>
-    <button id="navSearch" onclick="switchView('search')">🔍 ค้นหา (Part 2)</button>
-  </nav>
+  /* Admin table */
+  .admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-secondary);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .admin-table th, .admin-table td { padding: 12px; text-align: left; border-bottom: 1px solid var(--border); }
+  .admin-table th { background: rgba(245, 158, 11, 0.1); color: var(--accent); font-weight: 700; }
+  .admin-table tr:hover { background: rgba(255,255,255,0.03); }
 
-  <div class="container">
-    <!-- ========== View หน้าหลัก (Home) ========== -->
-    <div id="view-home" class="view active">
-      <select id="userSelect"></select>
+  /* Modal */
+  .modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); backdrop-filter: blur(4px); }
+  .modal-content {
+    background: var(--bg-secondary);
+    margin: 5% auto;
+    padding: 20px;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 700px;
+    max-height: 80vh;
+    overflow-y: auto;
+    border: 1px solid var(--accent);
+    box-shadow: 0 0 30px rgba(245, 158, 11, 0.3);
+  }
+  .close { color: var(--text-muted); float: right; font-size: 28px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+  .close:hover { color: var(--accent); text-shadow: 0 0 10px var(--accent); }
 
-      <div id="userCard"></div>
-      <div id="specialList" class="special-list"></div>
+  /* Search cards */
+  .user-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+    transition: all 0.2s;
+  }
+  .user-card:hover {
+    border-color: var(--accent);
+    box-shadow: var(--glow);
+  }
+  .skill-tags { display: flex; gap: 8px; margin-top: 8px; }
+  .skill-tag {
+    background: rgba(245, 158, 11, 0.2);
+    color: var(--accent);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    border: 1px solid var(--accent);
+    text-shadow: 0 0 5px var(--accent);
+    box-shadow: 0 0 5px rgba(245, 158, 11, 0.2);
+  }
 
-      <div style="margin-top: 20px;">
-        <input type="file" id="pdfFile" accept="application/pdf">
-        <button onclick="analyzeCertificate()">อัพโหลดและวิเคราะห์</button>
-        <div id="analyzeResult"></div>
-        <button id="submitBtn" style="display:none" onclick="submitResult()">ส่งผล</button>
-      </div>
-
-      <div id="submissionsList"></div>
-    </div>
-
-    <!-- ========== View Admin (Placeholder) ========== -->
-    <div id="view-admin" class="view">
-      <h2>หน้า Admin</h2>
-      <p>กำลังพัฒนาใน Part 2</p>
-    </div>
-
-    <!-- ========== View ค้นหา (Placeholder) ========== -->
-    <div id="view-search" class="view">
-      <h2>ค้นหา</h2>
-      <p>กำลังพัฒนาใน Part 2</p>
-    </div>
-  </div>
-
-  <!-- POPUP XP Animation -->
-  <div id="xpPopup" class="xp-popup"></div>
-
-  <script>
-    // ----- View Switching -----
-    function switchView(viewName) {
-      document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
-      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
-      document.getElementById('view-' + viewName).classList.add('active');
-      document.getElementById('nav' + viewName.charAt(0).toUpperCase() + viewName.slice(1)).classList.add('active');
-    }
-
-    // ----- Home Logic -----
-    let currentUserId = null;
-    let pendingResult = null;
-
-    const BADGE_TIERS = [
-      { name: 'Rookie', minLevel: 1, color: '#65a30d',
-        path: 'M12 21V10M12 10C12 6 9 4 5 4c0 4 3 7 7 7zM12 10c0-3 2-5 5-5 0 3-2 5-5 5z' },
-      { name: 'Rising Star', minLevel: 5, color: '#f59e0b',
-        path: 'M12 2l2.9 6.9L22 9.6l-5.5 5.1L18 22l-6-3.6L6 22l1.5-7.3L2 9.6l7.1-0.7L12 2z' },
-      { name: 'Expert', minLevel: 10, color: '#ea580c',
-        path: 'M12 2c-3 4-6 7-6 11a6 6 0 0 0 12 0c0-2-1-3.5-2-5 .5 2-1 3-2 2 .5-2-1-4-2-8z' },
-      { name: 'Master', minLevel: 20, color: '#eab308',
-        path: 'M3 8l4 4 5-7 5 7 4-4-2 10H5L3 8z' }
-    ];
-
-    window.onload = function () {
-      google.script.run
-        .withSuccessHandler(renderUsersDropdown)
-        .withFailureHandler(onHomeError)
-        .getUsersList();
-    };
-
-    function renderUsersDropdown(users) {
-      const select = document.getElementById('userSelect');
-      select.innerHTML = '<option value="">-- เลือก user --</option>' +
-        users.map(u => `<option value="${u.userId}">${u.name} (${u.department})</option>`).join('');
-      select.onchange = () => loadUserState(select.value);
-    }
-
-    function loadUserState(userId) {
-      if (!userId) return;
-      currentUserId = userId;
-      google.script.run
-        .withSuccessHandler(renderUserCard)
-        .withFailureHandler(onHomeError)
-        .getUserState(userId);
-    }
-
-    function renderUserCard(state) {
-      const g = state.growupLevel;
-      const pendingBadge = g.pendingXp > 0 ? ` <span class="pending-xp">+${g.pendingXp} XP (รออนุมัติ)</span>` : '';
-      const tier = BADGE_TIERS.find(t => t.name === g.badge.name);
-      const badgeIcon = tier
-        ? `<svg class="badge-icon unlocked" style="--badge-color:${tier.color}" viewBox="0 0 24 24" width="28" height="28"><path d="${tier.path}"/></svg>`
-        : '';
-      document.getElementById('userCard').innerHTML =
-        `<h3>${state.name} — ${state.department}</h3>
-         <p>${badgeIcon} Level ${g.level} (${g.badge.name}) — XP ${g.xpIntoLevel}/${g.xpForNextLevel}${pendingBadge}</p>`;
-      renderSpecialList(state.specialList);
-      renderSubmissions(state.submissions);
-    }
-
-    function badgeShelfHtml(level) {
-      return BADGE_TIERS.map(tier => {
-        const unlocked = level >= tier.minLevel;
-        return `
-          <div class="badge-slot">
-            <svg class="badge-icon ${unlocked ? 'unlocked' : 'locked'}"
-                 style="--badge-color:${tier.color}" viewBox="0 0 24 24">
-              <path d="${tier.path}"/>
-            </svg>
-            <span class="badge-label">${tier.name}Lv.${tier.minLevel}+</span>
-          </div>`;
-      }).join('');
-    }
-
-    function renderSpecialList(specialList) {
-      document.getElementById('specialList').innerHTML = specialList.map(s => {
-        const pending = s.pendingXp > 0 ? ` <span class="pending-xp">+${s.pendingXp}</span>` : '';
-        return `<div class="special-block">
-          <div class="special-header"><strong>${s.skill}</strong> — Level ${s.level} (XP ${s.xpIntoLevel}/${s.xpForNextLevel})${pending}</div>
-          <div class="badge-shelf">${badgeShelfHtml(s.level)}</div>
-        </div>`;
-      }).join('');
-    }
-
-    function renderSubmissions(submissions) {
-      document.getElementById('submissionsList').innerHTML = submissions
-        .map(s => `<div>${s.skill} / ${s.level} — XP ${s.xp} — [${s.status}]</div>`)
-        .join('') || '<p>ยังไม่มีรายการที่ส่งผล</p>';
-    }
-
-    async function analyzeCertificate() {
-      if (!currentUserId) return onHomeError({ message: 'กรุณาเลือก user ก่อน' });
-      const fileInput = document.getElementById('pdfFile');
-      if (!fileInput.files.length) return onHomeError({ message: 'เลือกไฟล์ PDF ก่อน' });
-      const file = fileInput.files[0];
-      const fileBase64 = await fileToBase64(file);
-      const resultEl = document.getElementById('analyzeResult');
-      resultEl.textContent = 'กำลังวิเคราะห์... (OCR + AI อาจใช้เวลาสักครู่)';
-      google.script.run
-        .withSuccessHandler(onAnalyzeSuccess)
-        .withFailureHandler(onHomeError)
-        .analyzeCertificate(fileBase64, file.name, file.type);
-    }
-
-    function onAnalyzeSuccess(result) {
-      pendingResult = result;
-      document.getElementById('analyzeResult').innerHTML =
-        `ทักษะ: ${result.skill}ระดับ: ${result.level}Rarity: x${result.rarity}XP ที่จะได้: ${result.xp}`;
-      document.getElementById('submitBtn').style.display = 'inline-block';
-    }
-
-    function submitResult() {
-      if (!currentUserId || !pendingResult) return;
-      const xpGained = pendingResult.xp;
-      google.script.run
-        .withSuccessHandler(function (state) {
-          pendingResult = null;
-          document.getElementById('submitBtn').style.display = 'none';
-          document.getElementById('analyzeResult').textContent = '✅ ส่งผลเรียบร้อย';
-          showXpPopup(xpGained);
-          renderUserCard(state);
-        })
-        .withFailureHandler(onHomeError)
-        .submitResult(currentUserId, pendingResult);
-    }
-
-    function showXpPopup(xp) {
-      const el = document.getElementById('xpPopup');
-      el.textContent = '+' + xp + ' XP';
-      el.classList.remove('show');
-      void el.offsetWidth;
-      el.classList.add('show');
-      setTimeout(() => el.classList.remove('show'), 1600);
-    }
-
-    function onHomeError(error) {
-      document.getElementById('analyzeResult').textContent = '❌ ' + error.message;
-    }
-
-    function fileToBase64(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result.split(',')[1]);
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-    }
-  </script>
-</body>
-</html>
+  /* Buttons & Inputs */
+  button, select, input[type="file"] {
+    background: rgba(30, 41, 59, 0.8);
+    border: 1px solid var(--border);
+    padding: 10px 20px;
+    border-radius: 8px;
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    backdrop-filter: blur(4px);
+  }
+  button:hover, select:hover {
+    border-color: var(--accent);
+    box-shadow: var(--glow);
+  }
+  button:active { transform: scale(0.97); }
+  input[type="text"] {
+    background: rgba(30, 41, 59, 0.8);
+    border: 1px solid var(--border);
+    padding: 10px 16px;
+    border-radius: 8px;
+    color: var(--text-main);
+    width: 100%;
+    max-width: 300px;
+    backdrop-filter: blur(4px);
+  }
+  input[type="text"]:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 10px rgba(245, 158, 11, 0.3);
+  }
+  #submitBtn {
+    background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+    border: none;
+    color: #0f172a;
+    font-weight: 700;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    box-shadow: 0 0 15px rgba(245, 158, 11, 0.5);
+  }
+  #submitBtn:hover {
+    box-shadow: 0 0 25px rgba(245, 158, 11, 0.8);
+    transform: translateY(-2px);
+  }
+</style>
